@@ -158,9 +158,10 @@
                             <small>{{ $job['posted'] }}</small>
                         </div>
 
-                        <a href="#"
-                           class="primary-button"
-                           onclick="event.preventDefault(); alert('Applications will be enabled when we connect real job listings.');">
+                        <a href="{{ $job['application_url'] }}"
+                            class="primary-button"
+                            target="blank"
+                        >
                             Apply Now →
                         </a>
 

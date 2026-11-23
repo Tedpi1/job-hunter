@@ -26,6 +26,7 @@ class JobController extends Controller
             'type' => $request->query('type', ''),
             'level' => $request->query('level', ''),
             'skills' => $request->query('skills', ''),
+            'application_url' => $request->query('application_url', ''),
 
         ]);
 
