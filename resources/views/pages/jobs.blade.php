@@ -16,7 +16,6 @@
             <div>
                 <p class="breadcrumb">Workspace / Find Jobs</p>
             </div>
-
             <div class="topbar-right">
                 <span class="status-indicator"></span>
                 <span class="topbar-status">Job Seeker Account</span>

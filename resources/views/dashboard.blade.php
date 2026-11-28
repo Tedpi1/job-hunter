@@ -100,6 +100,7 @@
         {{-- STATISTICS --}}
         <section class="stats-grid">
 
+
             <article class="stat-card">
 
                 <div class="stat-top">
@@ -109,10 +110,10 @@
 
                 <p class="stat-label">Available Jobs</p>
 
-                <h3>--</h3>
+                <h3>{{ $totalJobs }}</h3>
 
                 <p class="stat-description">
-                    Published vacancies will appear here.
+                    Published vacancies available for application.
                 </p>
 
             </article>
@@ -158,40 +159,73 @@
 
         {{-- RECENT JOBS --}}
         <section class="jobs-section">
-
             <div class="section-heading">
-
                 <div>
                     <h2>Recently Posted Jobs</h2>
-
                     <p>
                         Explore the latest opportunities from employers.
                     </p>
                 </div>
-
-                <a href="#jobs" class="text-link">
+                <a href="{{ route('job') }}" class="text-link">
                     Browse all <span>→</span>
                 </a>
-
             </div>
+            @forelse($recentJobs as $job)
 
+                <article class="stat-card">
 
-            <div class="empty-state">
+                    <div class="stat-top">
 
-                <div class="empty-state-icon">⌕</div>
+                        <span class="stat-tag">
+                            {{ $job->employment_type ?? 'Opportunity' }}
+                        </span>
 
-                <h3>Your next opportunity is waiting</h3>
+                        <span class="stat-tag">
+                            {{ $job->experience_level ?? 'Not specified' }}
+                        </span>
 
-                <p>
-                    Jobs will appear here once vacancies have been added
-                    and published by the administrator.
-                </p>
+                    </div>
 
-                <a href="#jobs" class="secondary-button">
-                    Search Opportunities
-                </a>
+                    <h3>{{ $job->title }}</h3>
 
-            </div>
+                    <p>
+                        {{ $job->company->name ?? 'Company not specified' }}
+                    </p>
+
+                    <p>
+                        {{ $job->location ?? 'Location not specified' }}
+                    </p>
+
+                    <p class="stat-description">
+                        Posted {{ $job->published_at->diffForHumans() }}
+                    </p>
+
+                    <a href="{{ route('job') }}" class="secondary-button">
+                        Explore Jobs →
+                    </a>
+
+                </article>
+
+            @empty
+
+                <div class="empty-state">
+
+                    <div class="empty-state-icon">⌕</div>
+
+                    <h3>Your next opportunity is waiting</h3>
+
+                    <p>
+                        Jobs will appear here once vacancies have been added
+                        and published by the administrator.
+                    </p>
+
+                    <a href="{{ route('job') }}" class="secondary-button">
+                        Search Opportunities
+                    </a>
+
+                </div>
+
+            @endforelse
 
         </section>
 
