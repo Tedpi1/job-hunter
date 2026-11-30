@@ -39,8 +39,14 @@ class Vacancy extends Model
     {
         return $this->belongsTo(Company::class);
     }
-    public function vacancies(): HasMany
+    public function vacancies(): HasMany{
+        return $this->hasMany(Vacancy::class);
+    }
+    public function savedByUsers()
 {
-    return $this->hasMany(Vacancy::class);
+    return $this->belongsToMany(
+        User::class,
+        'saved_jobs'
+    )->withTimestamps();
 }
 }

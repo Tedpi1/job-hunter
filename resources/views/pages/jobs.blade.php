@@ -120,12 +120,33 @@
                             <p>{{ $job->company?->name ?? 'Unknown Company' }}</p>
                         </div>
 
-                        <button type="button"
-                                class="save-job-button"
-                                title="Save job"
-                                aria-label="Save {{ $job['title'] }}">
-                            ♡
-                        </button>
+                       @if(auth()->user()->savedJobs()->where('vacancies.id', $job->id)->exists())
+                            <form action="{{ route('jobs.unsave', $job->id) }}" method="POST">
+                                @csrf
+                                @method('DELETE')
+
+                                <button type="submit"
+                                        class="save-job-button saved"
+                                        title="Remove from saved jobs"
+                                        aria-label="Unsave {{ $job->title }}">
+                                    ♥
+                                </button>
+                            </form>
+
+                        @else
+
+                            <form action="{{ route('jobs.save', $job->id) }}" method="POST">
+                                @csrf
+
+                                <button type="submit"
+                                        class="save-job-button"
+                                        title="Save job"
+                                        aria-label="Save {{ $job->title }}">
+                                    ♡
+                                </button>
+                            </form>
+
+                        @endif
 
                     </div>
 

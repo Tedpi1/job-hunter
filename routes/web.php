@@ -4,6 +4,8 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\DashboardController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\JobController;
+use App\Http\Controllers\SavedJobController;
+
 
 // Route::get('/', function () {
 //     return view('welcome');
@@ -39,5 +41,13 @@ Route::middleware('auth')->group(function () {
     Route::get('/job', [JobController::class, 'index'])
         ->middleware('auth')
         ->name('job');
+});
 
+//saving and deleting jobs
+Route::middleware(['auth'])->group(function () {
+
+    Route::post('/jobs/{vacancy}/save', [SavedJobController::class, 'store'])
+        ->name('jobs.save');
+    Route::delete('/jobs/{vacancy}/unsave', [SavedJobController::class, 'destroy'])
+        ->name('jobs.unsave');
 });

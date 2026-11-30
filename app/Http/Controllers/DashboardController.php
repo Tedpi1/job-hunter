@@ -16,7 +16,7 @@ class DashboardController extends Controller
         $publishedJobs = Vacancy::with('company')
             ->where('is_active', true)
             ->whereNotNull('deadline')
-            ->where('deadline', '<=', now());
+            ->where('deadline', '>=', now());
 
         // Total available jobs
         $totalJobs = (clone $publishedJobs)->count();

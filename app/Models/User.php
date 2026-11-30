@@ -42,4 +42,13 @@ class User extends Authenticatable implements FilamentUser
             'role' => 'integer',
         ];
     }
+
+    //user and vacancy relationship
+    public function savedJobs()
+{
+    return $this->belongsToMany(
+        Vacancy::class,
+        'saved_jobs'
+    )->withTimestamps();
+}
 }
