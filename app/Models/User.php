@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
 
 #[Fillable([
     'name',
@@ -19,16 +20,13 @@ use Illuminate\Notifications\Notifiable;
     'password'
 ])]
 #[Hidden(['password', 'remember_token'])]
-class User extends Authenticatable implements FilamentUser
+class User extends Authenticatable implements FilamentUser, MustVerifyEmail
 {
     use HasFactory, Notifiable;
 
     const ROLE_ADMIN = 1;
     const ROLE_JOB_SEEKER = 2;
 
-    /**
-     * Determine whether the user can access Filament.
-     */
     public function canAccessPanel(Panel $panel): bool
     {
         return $this->role === self::ROLE_ADMIN;
@@ -43,12 +41,11 @@ class User extends Authenticatable implements FilamentUser
         ];
     }
 
-    //user and vacancy relationship
     public function savedJobs()
-{
-    return $this->belongsToMany(
-        Vacancy::class,
-        'saved_jobs'
-    )->withTimestamps();
-}
+    {
+        return $this->belongsToMany(
+            Vacancy::class,
+            'saved_jobs'
+        )->withTimestamps();
+    }
 }

@@ -33,18 +33,11 @@ class RegisterController extends Controller
             'email' => $validated['email'],
             'phone' => $validated['phone'],
             'password' => $validated['password'],
+            'role' => User::ROLE_JOB_SEEKER,
         ]);
-
-        // Assign the job seeker role.
-        $user->role = User::ROLE_JOB_SEEKER;
-        $user->save();
-
-        // Automatically authenticate the newly registered user.
-
-        return redirect()->route('login')
-            ->with('success', 'Your account has been created successfully!');
+        event(new RegisterController    ($user));
+        Auth::login($user);
+        return redirect()->route('verification.notice');
     }
+
 }
-
-
-

@@ -5,6 +5,9 @@ use App\Http\Controllers\DashboardController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\JobController;
 use App\Http\Controllers\SavedJobController;
+use Illuminate\Foundation\Auth\EmailVerificationRequest;
+use Illuminate\Http\Request;
+
 
 
 // Route::get('/', function () {
@@ -28,7 +31,7 @@ Route::middleware('guest')->group(function () {
 
 });
 
-Route::middleware('auth')->group(function () {
+Route::middleware('auth','verified')->group(function () {
 
     Route::get('/dashboard', [DashboardController::class, 'index'])
     ->middleware('auth')
@@ -51,3 +54,26 @@ Route::middleware(['auth'])->group(function () {
     Route::delete('/jobs/{vacancy}/unsave', [SavedJobController::class, 'destroy'])
         ->name('jobs.unsave');
 });
+
+// Email verification notice
+Route::get('/email/verify', function () {
+    return view('auth.verify-email');
+})->middleware('auth')->name('verification.notice');
+
+// Verify email
+Route::get('/email/verify/{id}/{hash}', function (EmailVerificationRequest $request) {
+
+    $request->fulfill();
+
+    return redirect('/dashboard');
+
+})->middleware(['auth', 'signed'])->name('verification.verify');
+
+// Resend verification email
+Route::post('/email/verification-notification', function (Request $request) {
+
+    $request->user()->sendEmailVerificationNotification();
+
+    return back()->with('status', 'verification-link-sent');
+
+})->middleware(['auth', 'throttle:6,1'])->name('verification.send');

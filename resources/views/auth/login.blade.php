@@ -93,6 +93,11 @@
                 Remember me
             </label>
         </div>
+        @if (session('session_expired'))
+            <div class="alert alert-warning">
+                Your session has expired. Please log in again.
+            </div>
+        @endif
 
         {{-- Submit --}}
         <button class="submit-button" type="submit">
