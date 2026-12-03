@@ -22,7 +22,7 @@ use Illuminate\Contracts\Auth\MustVerifyEmail;
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable implements FilamentUser, MustVerifyEmail
 {
-    use HasFactory, Notifiable;
+    use HasFactory, Notifiable; 
 
     const ROLE_ADMIN = 1;
     const ROLE_JOB_SEEKER = 2;
